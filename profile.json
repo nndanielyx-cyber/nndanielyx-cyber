@@ -1,0 +1,58 @@
+{
+  "schema": "portable-personal-profile/v1",
+  "id": "github:nndanielyx-cyber",
+  "updated": "2026-11-29",
+  "visibility": "public",
+  "identity": {
+    "handle": "nndanielyx-cyber",
+    "display_name": null,
+    "note": "仅使用平台内句柄作为标识，不使用真实姓名"
+  },
+  "excluded_fields": [
+    "real_name",
+    "email",
+    "phone",
+    "physical_address",
+    "location",
+    "employer",
+    "school",
+    "birthday",
+    "precise_timezone",
+    "government_id",
+    "photo",
+    "third_party_social_accounts",
+    "biometrics"
+  ],
+  "language": {
+    "primary": "zh-CN",
+    "secondary": ["en"]
+  },
+  "collaboration": {
+    "answer_style": ["concise", "conclusion_first", "no_filler"],
+    "clarification": "信息不足时先做合理假设并标注，避免连串追问",
+    "external_actions": "发送消息、发布内容、删除或改名等外部动作必须先确认",
+    "uncertainty": "不确定就明说，不臆造事实、链接或数据"
+  },
+  "interests": [],
+  "interests_note": "按需填写；只写领域级标签，不写可定位到具体组织、团队或项目的细节",
+  "ai_usage_policy": {
+    "permitted": ["session_context", "summarization", "format_conversion", "local_storage"],
+    "not_permitted": [
+      "model_training",
+      "identity_linking",
+      "profiling",
+      "contact_enrichment",
+      "redistribution_of_private_layer"
+    ],
+    "note": "本声明表达意图，不构成技术强制；敏感内容因此从不放入公开层"
+  },
+  "source_of_truth": "profile.json",
+  "views": ["README.md", "context.md", "llms.txt", "PROMPTS.md"],
+  "portability": {
+    "format": "plain text (Markdown + JSON)",
+    "dependencies": "none",
+    "history": "git",
+    "private_layer": "identity-vault (private repository)",
+    "export_command": "python3 scripts/profile.py export --private ../identity-vault/private-context.md"
+  }
+}
