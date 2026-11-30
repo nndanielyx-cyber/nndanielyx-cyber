@@ -57,7 +57,7 @@
   "views": ["README.md", "context.md", "llms.txt", "PROMPTS.md", "RECOVERY.md", "MIRRORS.md"],
   "mirrors": [
     { "platform": "github", "role": "primary", "visibility": "public", "private_layer": true, "status": "live" },
-    { "platform": "gitee", "role": "mirror", "visibility": "public", "private_layer": false, "status": "pending" }
+    { "platform": "gitee", "role": "mirror", "visibility": "public", "private_layer": false, "status": "live" }
   ],
   "mirrors_note": "所有镜像内容字节一致；llms.txt 用相对路径，迁移无需改写；接管时任选一个可达镜像，不要同时灌入两个",
   "portability": {
