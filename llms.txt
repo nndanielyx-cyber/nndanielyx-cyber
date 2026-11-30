@@ -7,9 +7,11 @@
 - [结构化数据](profile.json): 单一事实源，机器可读，schema portable-personal-profile/v1
 - [隐私边界](PRIVACY.md): 不收录字段清单、AI 使用条款、账号安全设置
 - [迁移指南](PORTABILITY.md): 更换 AI 平台或托管平台的操作流程
+- [恢复与能力边界](RECOVERY.md): 不记录过程数据，换模型 / 换电脑的恢复步骤与前提
+- [多镜像策略](MIRRORS.md): 各托管平台的功能差异、隐私红线与同步流程
 
 ## 可选
 
 - [提示词库](PROMPTS.md): 建档 / 换平台接管 / 日常上下文三段可复用提示词
 - [人类可读首页](README.md): 三层结构说明与文件地图
-- [安全报告](SECURITY.md): 通过 GitHub 私密渠道报告，不收集联系方式
+- [安全报告](SECURITY.md): 通过托管平台私密渠道报告，不收集联系方式
