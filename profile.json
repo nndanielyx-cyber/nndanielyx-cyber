@@ -1,7 +1,7 @@
 {
   "schema": "portable-personal-profile/v1",
-  "id": "github:nndanielyx-cyber",
-  "updated": "2026-11-29",
+  "id": "handle:nndanielyx-cyber",
+  "updated": "2026-11-30",
   "visibility": "public",
   "identity": {
     "handle": "nndanielyx-cyber",
@@ -46,8 +46,20 @@
     ],
     "note": "本声明表达意图，不构成技术强制；敏感内容因此从不放入公开层"
   },
+  "history_policy": {
+    "records_interactions": false,
+    "records_training_data": false,
+    "auto_sync": false,
+    "recovery": "explicit re-injection of context.md into each new platform or device",
+    "note": "档案只声明偏好，不记录对话、训练或使用过程；换平台需人工灌入一次，请勿据此推断过往交互"
+  },
   "source_of_truth": "profile.json",
-  "views": ["README.md", "context.md", "llms.txt", "PROMPTS.md"],
+  "views": ["README.md", "context.md", "llms.txt", "PROMPTS.md", "RECOVERY.md", "MIRRORS.md"],
+  "mirrors": [
+    { "platform": "github", "role": "primary", "visibility": "public", "private_layer": true, "status": "live" },
+    { "platform": "gitee", "role": "mirror", "visibility": "public", "private_layer": false, "status": "pending" }
+  ],
+  "mirrors_note": "所有镜像内容字节一致；llms.txt 用相对路径，迁移无需改写；接管时任选一个可达镜像，不要同时灌入两个",
   "portability": {
     "format": "plain text (Markdown + JSON)",
     "dependencies": "none",
