@@ -22,7 +22,7 @@ SKIP_FILES = {"profile.py", "SETUP.md"}
 
 ALLOWLIST_DOMAINS = (
     "example.com", "example.org", "example.net",
-    "users.noreply.github.com", "github.com",
+    "users.noreply.github.com", "github.com", "gitee.com",
 )
 
 SENSITIVE_PATTERNS = [
@@ -32,6 +32,9 @@ SENSITIVE_PATTERNS = [
     ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("github_token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b")),
     ("generic_api_key", re.compile(r"\b(?:sk|api)[-_][A-Za-z0-9]{24,}\b")),
+    ("gitee_access_token", re.compile(
+        r"(?i)(?:access_token|gitee_token)\s*[:=]\s*['\"]?([a-f0-9]{32})\b"
+    )),
     ("ipv4", re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)")),
     ("cn_pii_value", re.compile(
         r"(?:现居|住址|就职于|任职于|毕业于|身份证号|手机号|真实姓名)\s*[:：]\s*([^\n]{1,40})"
