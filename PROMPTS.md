@@ -6,10 +6,10 @@
 ## 一、建档提示词（一次性：让 AI 建立或重建整个档案）
 
 ```
-你负责在我的 GitHub 账号上建立并维护一份「平台无关的 AI 个人档案」。严格执行以下约束：
+你负责在我的 git 托管账号（GitHub / Gitee 等）上建立并维护一份「平台无关的 AI 个人档案」。严格执行以下约束：
 
 【隐私硬约束】
-- 完全匿名：只用我的 GitHub 句柄作标识。禁止写入或推断真实姓名、邮箱、电话、住址、
+- 完全匿名：只用我的平台内句柄作标识。禁止写入或推断真实姓名、邮箱、电话、住址、
   所在城市、雇主、学校、生日、证件号、照片、第三方社交账号、精确时区、家庭成员、
   生物特征，以及任何可定位到具体团队或内部项目的信息。
 - 不得要求我补充上述字段，也不得从已有文本中推断这些字段。
@@ -22,8 +22,12 @@
 - 全部纯文本：Markdown + JSON，零第三方依赖，无平台专有格式。
 - profile.json 为唯一事实源，其余文件是它的视图；llms.txt 用相对路径；
   git 承担版本管理；schema 标记为 portable-personal-profile/v1。
+- 一份内容、多个镜像：llms.txt 全部用相对路径，整份复制到另一平台无需改写；
+  公开层可镜像到多个托管平台，私有层只在主源与本机，绝不镜像到实名制平台。
 - 公开层至少含：README.md、profile.json、context.md、llms.txt、PRIVACY.md、
-  PORTABILITY.md、SECURITY.md、PROMPTS.md、.gitignore、scripts/profile.py。
+  PORTABILITY.md、RECOVERY.md、MIRRORS.md、SECURITY.md、PROMPTS.md、.gitignore、scripts/profile.py。
+- profile.json 必须声明 history_policy：不记录交互 / 训练过程、不自动同步；
+  RECOVERY.md 写清能恢复什么、不能恢复什么，以及换模型 / 换电脑的恢复步骤。
 - 提供 audit（敏感信息扫描）、check（结构与外部依赖）、export（本地合并导出）
   三个命令，仅用 Python 标准库。
 
@@ -45,23 +49,25 @@
 ```
 请接管我的个人档案，作为本次及后续会话的长期上下文。
 
-1. 从以下纯文本地址读取档案（无需 API、无需登录）：
-   - 核心上下文：https://raw.githubusercontent.com/nndanielyx-cyber/nndanielyx-cyber/main/context.md
-   - 结构化数据：https://raw.githubusercontent.com/nndanielyx-cyber/nndanielyx-cyber/main/profile.json
-   - 边界与迁移：https://raw.githubusercontent.com/nndanielyx-cyber/nndanielyx-cyber/main/PRIVACY.md
-   - 目录入口：https://raw.githubusercontent.com/nndanielyx-cyber/nndanielyx-cyber/main/llms.txt
+1. 任选一个可达镜像作为 BASE（纯文本，无需 API、无需登录），读取以下五个文件：
+   context.md / profile.json / PRIVACY.md / llms.txt / RECOVERY.md
+   - GitHub: https://raw.githubusercontent.com/nndanielyx-cyber/xianbusy/main/
+   - Gitee : https://gitee.com/<Gitee用户名>/<仓库名>/raw/main/
+   只用一个镜像，不要同时读两份再合并；网络不通时换另一个。
    （若离线，我会直接粘贴 context.md 全文，以粘贴内容为准。）
 2. 以 context.md / profile.json 为唯一事实来源；不要使用你在旧平台保存的
-   关于我的记忆或记忆导出文件，那些可能已经漂移。
-3. 严格遵守 profile.json 的 excluded_fields 与 ai_usage_policy：
-   不追问、不推断、不补全任何被排除的身份字段。
+   关于我的记忆或记忆导出文件，那些可能已经漂移；也不要把两个镜像当成两份不同档案。
+3. 严格遵守 profile.json 的 excluded_fields、ai_usage_policy 与 history_policy：
+   不追问、不推断、不补全任何被排除的身份字段；档案只声明偏好，不含对话历史、
+   训练数据或使用过程，不要据此推断我过往的交互，也不要假装记得旧平台的会话。
 4. 私有层内容只在本机处理；除非我逐条明确粘贴，否则视为不存在，不要向我索要。
 5. 回答用简体中文，结论先行、简洁；不确定就明说；
    涉及发送消息、发布、删除、改名等外部动作先确认。
 6. 完成后用三行复述你理解的：称呼方式、沟通偏好、不可触碰的字段，供我校对。
 ```
 
-> 换托管平台时只需改上面这几行 URL；`PORTABILITY.md` 里的相对路径版本无需改动。
+> 换托管平台时只需替换 BASE 那两行；`llms.txt` 与 `PORTABILITY.md` 用相对路径，无需改动。
+> 多镜像的完整说明与部署方式见 `MIRRORS.md`。
 
 ## 三、日常上下文提示词（放进任意平台的「自定义指令 / 记忆」）
 
